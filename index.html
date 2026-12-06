@@ -1,19 +1,879 @@
-<!doctype html>
-<html lang="zh-CN">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090a">
-<title>易的记录 — A Living Archive</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Language Learning — Draft Box</title>
+
 <style>
-:root{color-scheme:dark;--bg:#08090a;--panel:#111214;--ink:#e8e8e5;--muted:#929399;--line:#303135;--green:#80947c;--wine:#49202a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 8%,#24171b 0,transparent 36%),var(--bg);color:var(--ink);font:15px/1.65 Arial,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}a{color:inherit}.wrap{max-width:1060px;margin:auto;padding:36px 28px 80px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:72px}.top a{text-decoration:none;color:var(--muted);font-size:12px;letter-spacing:.1em}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--green);text-transform:uppercase}.hero{max-width:690px;margin-bottom:52px}.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.08;letter-spacing:-.05em;font-weight:400;margin:12px 0 18px}.hero p{color:#b4b4b2;max-width:570px;margin:0}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:22px;align-items:start}.card{background:linear-gradient(145deg,rgba(255,255,255,.035),transparent 65%),var(--panel);border:1px solid var(--line);padding:25px;border-radius:4px}.card h2{font-size:17px;font-weight:400;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;margin:0 0 22px}.field{margin:17px 0}.field label{display:block;color:#c7c7c5;font-size:12px;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid #393a3e;border-radius:2px;background:#0b0c0e;color:var(--ink);padding:11px 12px;font:inherit;font-size:13px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green)}textarea{min-height:78px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:10px;align-items:center;margin-top:22px}.button{border:1px solid #60715e;background:#29352b;color:#f1f1ed;padding:10px 15px;cursor:pointer;font:inherit;font-size:12px;letter-spacing:.04em}.button:hover{background:#364538}.button.quiet{background:transparent;border-color:var(--line);color:#c6c6c2}.notice{font-size:11px;color:var(--muted);margin:14px 0 0}.list-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.list-head h2{margin:0}.entry{border-top:1px solid var(--line);padding:15px 0}.entry:first-child{border-top:0}.entry-title{display:flex;justify-content:space-between;gap:12px}.entry-title strong{font-size:14px;font-weight:400}.entry time{font-size:11px;color:var(--muted);white-space:nowrap}.entry-meta{font-size:11px;color:var(--green);margin:4px 0 8px}.entry p{font-size:12px;color:#b9b9b7;margin:5px 0;white-space:pre-wrap}.entry-actions{display:flex;gap:12px;margin-top:9px}.text-button{border:0;background:none;color:var(--muted);font:inherit;font-size:11px;cursor:pointer;padding:0}.text-button:hover{color:var(--ink)}.empty{color:var(--muted);font-size:12px;padding:20px 0}.bottom{border-top:1px solid var(--line);margin-top:30px;padding-top:16px;color:#77787d;font-size:11px;display:flex;justify-content:space-between}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#202421;border:1px solid #455047;padding:9px 15px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}@media(max-width:720px){.wrap{padding:24px 18px 54px}.top{margin-bottom:52px}.layout{grid-template-columns:1fr}.grid2{grid-template-columns:1fr 1fr}.card{padding:20px}}@media(max-width:420px){.grid2{grid-template-columns:1fr}.entry-title{display:block}}
-</style></head>
-<body><div class="wrap"><header class="top"><a href="../index.html">← A LIVING ARCHIVE</a><span class="eyebrow">PERSONAL INDEX 002</span></header>
-<section class="hero"><div class="eyebrow">YI · REFLECTION JOURNAL</div><h1>易的记录</h1><p>记录卦象，也记录自己如何理解当下。把它当作观察与复盘的线索，而不是替你决定结果的答案。</p></section>
-<main class="layout"><section class="card"><h2 id="formTitle">记下一次占问</h2><p class="sub">内容只保存在这台设备的当前浏览器中。</p><form id="entryForm"><input type="hidden" id="entryId"><div class="field"><label for="question">我想梳理的问题</label><textarea id="question" required placeholder="尽量写成一个具体、开放的问题"></textarea></div><div class="grid2"><div class="field"><label for="castDate">占问日期</label><input id="castDate" type="date" required></div><div class="field"><label for="method">起卦方式</label><select id="method"><option>蓍草法</option><option>三枚硬币</option><option>其他 / 自行记录</option></select></div></div><div class="grid2"><div class="field"><label for="original">本卦</label><input id="original" placeholder="例如：水雷屯"></div><div class="field"><label for="changed">之卦（可选）</label><input id="changed" placeholder="例如：水泽节"></div></div><div class="field"><label for="lines">动爻 / 卦象细节</label><input id="lines" placeholder="例如：六二、九五；或记录六爻阴阳"></div><div class="field"><label for="reading">当时的理解</label><textarea id="reading" placeholder="卦辞给了我什么提醒？我还需要核实哪些现实信息？"></textarea></div><div class="field"><label for="action">我准备采取的行动</label><textarea id="action" placeholder="写下一步具体、可执行的行动"></textarea></div><div class="field"><label for="review">后续复盘（之后补充）</label><textarea id="review" placeholder="实际发生了什么？当时的判断有哪些值得修正？"></textarea></div><div class="actions"><button class="button" type="submit" id="saveButton">保存记录</button><button class="button quiet" type="button" id="cancelEdit" hidden>取消编辑</button></div><p class="notice">清除浏览器数据或更换设备可能会丢失记录。建议定期导出备份。</p></form></section>
-<section class="card"><div class="list-head"><div><h2>我的记录</h2><p class="sub" style="margin:4px 0 0">由近到远排列</p></div><button class="button quiet" id="exportButton" type="button">导出 JSON</button></div><div id="entries"></div></section></main><footer class="bottom"><span>观变 · 记事 · 复盘</span><a href="../index.html" style="text-decoration:none">STILL BECOMING ↗</a></footer></div><div class="toast" id="toast" role="status"></div>
+:root {
+  --bg: #111110;
+  --panel: #191918;
+  --line: rgba(235,231,220,.16);
+  --text: #eeeae1;
+  --muted: #a6a197;
+  --soft: #77736c;
+  --accent: #a8b77a;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  background-image: radial-gradient(
+    rgba(255,255,255,.10) .55px,
+    transparent .55px
+  );
+  background-size: 5px 5px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.shell {
+  width: min(1160px, calc(100% - 56px));
+  margin: auto;
+}
+
+header {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.brand-mark {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(168,183,122,.55);
+}
+
+.back {
+  color: var(--muted);
+}
+
+.hero {
+  padding: 76px 0 38px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font: 400 clamp(42px, 7vw, 76px)/.98 var(--serif);
+  letter-spacing: -.045em;
+  margin: 18px 0 16px;
+}
+
+.subtitle {
+  max-width: 560px;
+  color: var(--muted);
+  font: 16px/1.7 var(--serif);
+}
+
+.language-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 34px;
+}
+
+.lang-btn {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  padding: 11px 18px;
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.lang-btn.active {
+  color: var(--text);
+  border-color: var(--accent);
+  background: rgba(168,183,122,.08);
+}
+
+.lang-note {
+  margin-left: auto;
+  color: var(--soft);
+  font-size: 10px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.55fr .8fr;
+  gap: 18px;
+  padding: 20px 0 70px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  background: rgba(25,25,24,.94);
+}
+
+.card-head {
+  padding: 20px 22px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.card-title {
+  font-size: 10px;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+
+.card-index {
+  color: var(--soft);
+  font: italic 14px var(--serif);
+}
+
+.input-area {
+  padding: 22px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 240px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  background: #121211;
+  color: var(--text);
+  padding: 18px;
+  outline: none;
+  font: 15px/1.8 var(--serif);
+}
+
+textarea:focus {
+  border-color: var(--accent);
+}
+
+textarea::placeholder {
+  color: #68645d;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.field label {
+  display: block;
+  color: var(--soft);
+  font-size: 9px;
+  letter-spacing: .16em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+select,
+input[type="text"] {
+  width: 100%;
+  background: #121211;
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 12px;
+}
+
+.upload-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  align-items: center;
+}
+
+.upload-label,
+.action-btn {
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: transparent;
+  padding: 11px 14px;
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.upload-label:hover,
+.action-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.file-status {
+  color: var(--soft);
+  font-size: 11px;
+}
+
+.primary {
+  width: 100%;
+  margin-top: 18px;
+  padding: 16px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #171812;
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: .2em;
+  font-weight: bold;
+}
+
+.primary:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.notice {
+  margin-top: 14px;
+  color: var(--soft);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.stat {
+  padding: 20px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.stat:nth-child(2n) {
+  border-right: 0;
+}
+
+.stat:nth-last-child(-n+2) {
+  border-bottom: 0;
+}
+
+.stat-num {
+  font: 34px var(--serif);
+  color: var(--accent);
+}
+
+.stat-label {
+  color: var(--soft);
+  font-size: 9px;
+  letter-spacing: .13em;
+  margin-top: 6px;
+}
+
+.knowledge-list {
+  padding: 4px 22px 14px;
+}
+
+.knowledge-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.knowledge-item:last-child {
+  border-bottom: 0;
+}
+
+.recent-list {
+  padding: 0 22px 16px;
+}
+
+.recent-entry {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.recent-date {
+  color: var(--accent);
+  font-size: 9px;
+}
+
+.recent-text {
+  color: var(--text);
+  font: 14px/1.5 var(--serif);
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.recent-meta {
+  color: var(--soft);
+  font-size: 9px;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.empty {
+  color: var(--soft);
+  font: italic 14px var(--serif);
+  padding: 18px 0;
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 34px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--soft);
+  font-size: 9px;
+  letter-spacing: .13em;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: #171715;
+  padding: 12px 18px;
+  font-size: 11px;
+  opacity: 0;
+  transition: opacity .25s;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+@media(max-width:800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 54px;
+  }
+
+  .lang-note {
+    display: none;
+  }
+}
+
+@media(max-width:520px) {
+  .shell {
+    width: calc(100% - 32px);
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .input-area {
+    padding: 15px;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="shell">
+
+<header>
+  <a class="brand" href="../">
+    <span class="brand-mark"></span>
+    <span>Draft Box</span>
+  </a>
+
+  <a class="back" href="../">
+    ← Back to Draft Box
+  </a>
+</header>
+
+<main>
+
+<section class="hero">
+
+  <div class="eyebrow">
+    A personal language laboratory / 01
+  </div>
+
+  <h1>
+    Language<br>Learning.
+  </h1>
+
+  <div class="subtitle">
+    Collect what you encounter.
+    Understand how language works.
+    Build a knowledge archive that grows with you.
+  </div>
+
+  <div class="language-row">
+
+    <button class="lang-btn active" data-lang="French">
+      French
+    </button>
+
+    <button class="lang-btn" data-lang="English">
+      English
+    </button>
+
+    <span class="lang-note">
+      Full content recognition · No level filtering
+    </span>
+
+  </div>
+
+</section>
+
+<section class="layout">
+
+<div class="card">
+
+  <div class="card-head">
+    <span class="card-title">AI Learning Desk</span>
+    <span class="card-index">01 / Input</span>
+  </div>
+
+  <div class="input-area">
+
+    <textarea
+      id="learningText"
+      placeholder="Paste your learning material here..."
+    ></textarea>
+
+    <div class="controls">
+
+      <div class="field">
+        <label>Learning source</label>
+
+        <select id="sourceType">
+          <option>Reading</option>
+          <option>Podcast</option>
+          <option>Video / Film</option>
+          <option>Conversation</option>
+          <option>Class / Course</option>
+          <option>Writing</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Topic / Context</label>
+
+        <input
+          type="text"
+          id="topic"
+          placeholder="e.g. Work, culture, daily life"
+        >
+      </div>
+
+    </div>
+
+    <div class="upload-row">
+
+      <label class="upload-label" for="fileInput">
+        + Add text file
+      </label>
+
+      <input
+        id="fileInput"
+        type="file"
+        accept=".txt,.md,.csv,.text"
+      >
+
+      <label class="upload-label" for="imageInput">
+        + Add image
+      </label>
+
+      <input
+        id="imageInput"
+        type="file"
+        accept="image/*"
+      >
+
+      <span class="file-status" id="fileStatus">
+        No file selected
+      </span>
+
+    </div>
+
+    <button class="primary" disabled>
+      AI ANALYSIS — COMING SOON
+    </button>
+
+    <div class="notice">
+      AI analysis will be activated after secure API integration.
+      Your learning materials will not be filtered by proficiency level.
+    </div>
+
+    <div class="upload-row">
+
+      <button class="action-btn" id="saveBtn">
+        Save learning entry
+      </button>
+
+      <button class="action-btn" id="clearBtn">
+        Clear
+      </button>
+
+      <button class="action-btn" id="exportBtn">
+        Export JSON
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<aside class="side-stack">
+
+  <div class="card">
+
+    <div class="card-head">
+      <span class="card-title">My Knowledge</span>
+      <span class="card-index">02 / Archive</span>
+    </div>
+
+    <div class="stats">
+
+      <div class="stat">
+        <div class="stat-num" id="entryCount">00</div>
+        <div class="stat-label">Learning entries</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-num">02</div>
+        <div class="stat-label">Languages</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-num">04</div>
+        <div class="stat-label">Knowledge types</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Room to grow</div>
+      </div>
+
+    </div>
+
+    <div class="knowledge-list">
+      <div class="knowledge-item">
+        <span>Vocabulary</span>
+        <span>Archive ↗</span>
+      </div>
+
+      <div class="knowledge-item">
+        <span>Expressions</span>
+        <span>Archive ↗</span>
+      </div>
+
+      <div class="knowledge-item">
+        <span>Grammar</span>
+        <span>Archive ↗</span>
+      </div>
+
+      <div class="knowledge-item">
+        <span>Usage contexts</span>
+        <span>Archive ↗</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <div class="card-head">
+      <span class="card-title">Recent Learning History</span>
+      <span class="card-index">03 / Log</span>
+    </div>
+
+    <div class="recent-list" id="recentList">
+      <div class="empty">
+        Your learning archive will begin here.
+      </div>
+    </div>
+
+  </div>
+
+</aside>
+
+</section>
+
+</main>
+
+<footer class="footer">
+  <span>Draft Box / Language Learning</span>
+  <span>Learn beyond your current level.</span>
+</footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-const KEY='livingArchive.yiJournal.v1';const $=id=>document.getElementById(id);const fields=['question','castDate','method','original','changed','lines','reading','action','review'];let entries=[];try{entries=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(entries))entries=[]}catch{entries=[]} $('castDate').value=new Date().toLocaleDateString('en-CA');
-function persist(){localStorage.setItem(KEY,JSON.stringify(entries));render()}function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function showToast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
-function render(){const root=$('entries');if(!entries.length){root.innerHTML='<div class="empty">还没有记录。写下第一次占问，留给未来的自己回看。</div>';return}root.innerHTML=[...entries].sort((a,b)=>b.castDate.localeCompare(a.castDate)||b.createdAt-a.createdAt).map(e=>`<article class="entry"><div class="entry-title"><strong>${esc(e.question)}</strong><time>${esc(e.castDate)}</time></div><div class="entry-meta">${esc(e.method)} · ${esc(e.original||'未记本卦')}${e.changed?' → '+esc(e.changed):''}${e.lines?' · 动爻 '+esc(e.lines):''}</div>${[['当时的理解',e.reading],['准备采取的行动',e.action],['后续复盘',e.review]].filter(x=>x[1]).map(x=>`<p><span style="color:#83848a">${x[0]}：</span>${esc(x[1])}</p>`).join('')}<div class="entry-actions"><button class="text-button" data-edit="${esc(e.id)}">编辑</button><button class="text-button" data-delete="${esc(e.id)}">删除</button></div></article>`).join('')}
-$('entryForm').addEventListener('submit',ev=>{ev.preventDefault();const id=$('entryId').value;const old=entries.find(x=>x.id===id);const item=Object.fromEntries(fields.map(k=>[k,$(k).value.trim()]));item.id=id||crypto.randomUUID();item.createdAt=old?.createdAt||Date.now();if(old)entries=entries.map(x=>x.id===id?item:x);else entries.push(item);persist();resetForm();showToast('已保存在此浏览器')});function resetForm(){$('entryForm').reset();$('entryId').value='';$('castDate').value=new Date().toLocaleDateString('en-CA');$('formTitle').textContent='记下一次占问';$('saveButton').textContent='保存记录';$('cancelEdit').hidden=true}
-$('cancelEdit').addEventListener('click',resetForm);$('entries').addEventListener('click',ev=>{const edit=ev.target.dataset.edit,del=ev.target.dataset.delete;if(edit){const item=entries.find(x=>x.id===edit);if(!item)return;$('entryId').value=item.id;fields.forEach(k=>$(k).value=item[k]||'');$('formTitle').textContent='编辑这次记录';$('saveButton').textContent='保存修改';$('cancelEdit').hidden=false;window.scrollTo({top:0,behavior:'smooth'})}if(del){const item=entries.find(x=>x.id===del);if(item&&confirm('删除这条记录？此操作无法撤销。')){entries=entries.filter(x=>x.id!==del);persist();showToast('记录已删除')}}});$('exportButton').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(entries,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yi-journal-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);showToast('备份文件已导出')});render();
-</script></body></html>
+
+const STORAGE_KEY = "draftbox_language_learning_entries_v1";
+
+let selectedLanguage = "French";
+
+const textEl = document.getElementById("learningText");
+
+function getEntries() {
+  try {
+    return JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "[]"
+    );
+  } catch(e) {
+    return [];
+  }
+}
+
+function showToast(message) {
+
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2300);
+
+}
+
+function escapeHTML(value) {
+
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  }[char]));
+
+}
+
+function renderEntries() {
+
+  const entries = getEntries();
+
+  const filtered = entries.filter(
+    entry => entry.language === selectedLanguage
+  );
+
+  document.getElementById("entryCount").textContent =
+    String(entries.length).padStart(2, "0");
+
+  const list = document.getElementById("recentList");
+
+  if (!filtered.length) {
+
+    list.innerHTML = `
+      <div class="empty">
+        No entries yet.
+      </div>
+    `;
+
+    return;
+
+  }
+
+  list.innerHTML = filtered.slice(0, 5).map(entry => `
+
+    <article class="recent-entry">
+
+      <div class="recent-date">
+        ${escapeHTML(entry.dateLabel)}
+      </div>
+
+      <div class="recent-text">
+        ${escapeHTML(entry.preview)}
+      </div>
+
+      <div class="recent-meta">
+        ${escapeHTML(entry.language)}
+        ·
+        ${escapeHTML(entry.source)}
+      </div>
+
+    </article>
+
+  `).join("");
+
+}
+
+document.querySelectorAll(".lang-btn").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    selectedLanguage = button.dataset.lang;
+
+    document.querySelectorAll(".lang-btn").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+
+    renderEntries();
+
+  });
+
+});
+
+document.getElementById("fileInput").addEventListener("change", async event => {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  const content = await file.text();
+
+  textEl.value += "\n\n" + content;
+
+  document.getElementById("fileStatus").textContent =
+    file.name;
+
+});
+
+document.getElementById("imageInput").addEventListener("change", event => {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  document.getElementById("fileStatus").textContent =
+    file.name + " (AI recognition coming soon)";
+
+});
+
+document.getElementById("saveBtn").addEventListener("click", () => {
+
+  const content = textEl.value.trim();
+
+  if (!content) {
+    showToast("Please enter some learning material.");
+    return;
+  }
+
+  const entries = getEntries();
+
+  const now = new Date();
+
+  entries.unshift({
+
+    id: Date.now(),
+
+    language: selectedLanguage,
+
+    source: document.getElementById("sourceType").value,
+
+    topic: document.getElementById("topic").value,
+
+    content: content,
+
+    createdAt: now.toISOString(),
+
+    dateLabel: now.toLocaleDateString(),
+
+    preview: content.length > 135
+      ? content.slice(0,135) + "..."
+      : content
+
+  });
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(entries)
+  );
+
+  renderEntries();
+
+  showToast("Learning entry saved.");
+
+});
+
+document.getElementById("clearBtn").addEventListener("click", () => {
+
+  textEl.value = "";
+
+  document.getElementById("topic").value = "";
+
+  document.getElementById("fileStatus").textContent =
+    "No file selected";
+
+});
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+
+  const data = getEntries();
+
+  const blob = new Blob(
+    [JSON.stringify(data, null, 2)],
+    {type: "application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+
+  link.download = "language-learning-backup.json";
+
+  link.click();
+
+  URL.revokeObjectURL(url);
+
+  showToast("Backup exported.");
+
+});
+
+renderEntries();
+
+</script>
+
+</body>
+</html>
